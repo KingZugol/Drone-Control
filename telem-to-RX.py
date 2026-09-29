@@ -17,6 +17,8 @@ def send_crsf_data(serial_port, payload,subtype_id,frame_type=0x80):
 
     packet = bytes([device_addr, length]) + packet_body + bytes([crc_val])
 
+    print("TX:", packet.hex(" ").upper())
+
     serial_port.write(packet)
 
 
@@ -30,7 +32,7 @@ def get_cpu_temp():
 #Liest Ram usage aus /proc/meminfo
 def get_ram_usage():
     try:
-        with open("/proc/meminfo", "r") as ram_file:
+        with open("/proc/meminfo", "r") as ram_file: 
             lines = ram_file.readlines()
         ram_total = int(lines[0].split()[1])
         ram_available = int(lines[2].split()[1])
@@ -49,6 +51,9 @@ def get_cpu_usage():
 try:
     ser = serial.Serial('/dev/serial0', baudrate=420000, timeout=1)
     time.sleep(1)
+
+    ser.reset_input_buffer()
+    ser.reset_output_buffer()
     while True:
         cpu_temp = get_cpu_temp()
         cpu_usage = get_cpu_usage()
