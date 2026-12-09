@@ -58,9 +58,9 @@ def parse_crsf(port):
     if buffer > 0:
         frame_buffer.extend(port.read(buffer))
     while True:
-            try:
-                header_index = frame_buffer(0xC8)
-            except ValueError:
+            
+            header_index = frame_buffer.find(0xC8)
+            if header_index == -1:
                 frame_buffer.clear()
                 return None,None
             
