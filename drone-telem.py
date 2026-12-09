@@ -78,7 +78,7 @@ def parse_crsf(port):
 
             if len(frame_buffer) < frame_size:
                 return None,None
-            packet_body = bytes(rx_buffer[2:frame_size - 1])
+            packet_body = bytes(frame_buffer[2:frame_size - 1])
             recieved_crc = frame_buffer[frame_size - 1]
 
             del frame_buffer[:frame_size]
