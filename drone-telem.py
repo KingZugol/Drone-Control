@@ -125,7 +125,7 @@ try:
             #print(f'Sent CPU Usage:{cpu_usage}')
             #send_crsf_data(port, ram_usage, 0x0003)
             #print(f'Sent RAM Usage:{ram_usage}')
-            #last_send_time = time.monotonic()
+            last_send_time = time.monotonic()
 
 
 except KeyboardInterrupt:
