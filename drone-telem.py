@@ -121,11 +121,11 @@ try:
             print("Sending Data to RX")                
             send_crsf_data(port, cpu_temp, 0x0001)
             print(f'Sent Temp:{cpu_temp}')
-            send_crsf_data(port, cpu_usage, 0x0002)
-            print(f'Sent CPU Usage:{cpu_usage}')
-            send_crsf_data(port, ram_usage, 0x0003)
-            print(f'Sent RAM Usage:{ram_usage}')
-            last_send_time = time.monotonic()
+            #send_crsf_data(port, cpu_usage, 0x0002)
+            #print(f'Sent CPU Usage:{cpu_usage}')
+            #send_crsf_data(port, ram_usage, 0x0003)
+            #print(f'Sent RAM Usage:{ram_usage}')
+            #last_send_time = time.monotonic()
 
 
 except KeyboardInterrupt:
