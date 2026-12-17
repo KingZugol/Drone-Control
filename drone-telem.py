@@ -6,7 +6,7 @@ import RPi.GPIO as GPIO
 import os
 
 def send_crsf_data(serial_port, payload,subtype_id,frame_type=0x80):
-    device_addr = 0xC8 #Flight Controller Adr. 
+    device_addr = 0xC8 #Adresse zur seriellen übertragung. 
     payload_bytes = struct.pack('>f', payload)
     id_bytes = struct.pack('>H', subtype_id)
     full_payload = id_bytes + payload_bytes
@@ -57,8 +57,7 @@ def parse_crsf(port):
     buffer = port.in_waiting
     if buffer > 0:
         frame_buffer.extend(port.read(buffer))
-    while True:
-            
+    while True:            
             header_index = frame_buffer.find(0xC8)
             if header_index == -1:
                 frame_buffer.clear()
@@ -97,9 +96,9 @@ def parse_crsf(port):
 
 #GPIO numbering mode
 GPIO.setmode(GPIO.BOARD)
-#Pin 18 als output
+#Pin 12 als output
 GPIO.setup(12,GPIO.OUT)
-servo1=GPIO.PWM(12,50) #Pin 18 out, 50hz
+servo1=GPIO.PWM(12,50) #Pin 12 out, 50hz
 servo1.start(0)
 last_send_time = 0
 send_interval = 1.0
@@ -121,13 +120,12 @@ try:
             ram_usage = get_ram_usage()
             print("Sending Data to RX")                
             send_crsf_data(port, cpu_temp, 0x0001)
-            #time.sleep(0.01)
+            print(f'Sent Temp:{cpu_temp}')
             send_crsf_data(port, cpu_usage, 0x0002)
-            #time.sleep(0.01)
+            print(f'Sent CPU Usage:{cpu_usage}')
             send_crsf_data(port, ram_usage, 0x0003)
-            #time.sleep(0.01)
+            print(f'Sent RAM Usage:{ram_usage}')
             last_send_time = time.monotonic()
-
 
 
 except KeyboardInterrupt:
