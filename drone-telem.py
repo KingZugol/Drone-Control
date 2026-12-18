@@ -101,7 +101,7 @@ GPIO.setup(12,GPIO.OUT)
 servo1=GPIO.PWM(12,50) #Pin 12 out, 50hz
 servo1.start(0)
 last_send_time = 0
-send_interval = 2.0
+send_interval = 1.0
 frame_buffer = bytearray()
 packet_counter = 0
 
