@@ -103,6 +103,7 @@ servo1.start(0)
 last_send_time = 0
 send_interval = 1.0
 frame_buffer = bytearray()
+packet_counter = 0
 
 try:
     port = serial.Serial('/dev/serial0', baudrate=420000, timeout=0.01)
@@ -120,7 +121,9 @@ try:
             ram_usage = get_ram_usage()
             print("Sending Data to RX")                
             send_crsf_data(port, cpu_temp, 0x0001)
+            packet_counter += 1
             print(f'Sent Temp:{cpu_temp}')
+            print(f'Packet# : {packet_counter}')
             #send_crsf_data(port, cpu_usage, 0x0002)
             #print(f'Sent CPU Usage:{cpu_usage}')
             #send_crsf_data(port, ram_usage, 0x0003)
