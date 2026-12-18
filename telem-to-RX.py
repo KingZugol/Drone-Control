@@ -49,7 +49,7 @@ def get_cpu_usage():
     except:
         return 0.0
 try:
-    ser = serial.Serial('/dev/serial0', baudrate=420000, timeout=1)
+    ser = serial.Serial('/dev/serial0', baudrate=420000, timeout=0)
     time.sleep(1)
 
     ser.reset_input_buffer()
