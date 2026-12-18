@@ -4,7 +4,7 @@ import struct
 import time
 import RPi.GPIO as GPIO
 import os
-
+from datetime import datetime
 def send_crsf_data(serial_port, payload,subtype_id,frame_type=0x80):
     device_addr = 0xC8 #Adresse zur seriellen übertragung. 
     payload_bytes = struct.pack('>f', payload)
@@ -116,6 +116,7 @@ try:
 
         current_time = time.monotonic()
         if current_time - last_send_time >= send_interval:
+            timestamp = datetime.now().strftime("%d.%m.%Y %H:%M:%S")
             cpu_temp = get_cpu_temp()
             cpu_usage = get_cpu_usage()
             ram_usage = get_ram_usage()
@@ -128,6 +129,7 @@ try:
             print(f'Sent RAM Usage:{ram_usage}')
             packet_counter += 1
             print(f'Sent# : {packet_counter}')
+            print(f'[{timestamp}]')
             last_send_time = time.monotonic()
 
 
