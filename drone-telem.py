@@ -127,7 +127,7 @@ try:
             send_crsf_data(port, ram_usage, 0x0003)
             print(f'Sent RAM Usage:{ram_usage}')
             packet_counter += 1
-            print(f'Packet# : {packet_counter}')
+            print(f'Sent# : {packet_counter}')
             last_send_time = time.monotonic()
 
 
